@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import API_BASE_URL from "../config/api";
 import {
   useEditor,
   EditorContent,
@@ -37,7 +38,7 @@ import TaskItem from "@tiptap/extension-task-item";
 import "katex/dist/katex.min.css";
 import "./YouTubeNoteEditor.css";
 
-const API_URL = "http://localhost:5000/api/notes";
+const API_URL = `${API_BASE_URL}/api/notes`;
 
 const BUILT_IN_SUBJECTS = [
   "Computer Science",
