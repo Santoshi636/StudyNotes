@@ -1,6 +1,8 @@
 // extension/content.js
 
 (function () {
+  const API_BASE_URL = "https://studynote-backend.vercel.app";
+  const APP_BASE_URL = "https://studynote-frontend-one.vercel.app";
   let panel = null;
 
   function createPanel() {
@@ -60,7 +62,7 @@
         <div id="studynote-editor" contenteditable="true" placeholder="Start taking notes here..."></div>
 
         <div class="studynote-footer-row">
-          <a href="http://localhost:5173/dashboard" target="_blank" class="studynote-view-notes-link">View Notes ↗</a>
+          <a href="${APP_BASE_URL}/dashboard" target="_blank" rel="noopener noreferrer" class="studynote-view-notes-link">View Notes ↗</a>
           <div class="studynote-sync-indicator" id="studynote-sync-status">
             <span class="studynote-sync-dot" id="studynote-sync-dot"></span>
             <span id="studynote-sync-text">Draft Saved</span>
@@ -299,7 +301,7 @@
       syncText.textContent = "Loading saved note…";
 
       try {
-        const response = await fetch(`http://localhost:5000/api/notes/${encodeURIComponent(cloudId)}`);
+        const response = await fetch(`${API_BASE_URL}/api/notes/${encodeURIComponent(cloudId)}`);
         if (response.status === 404) {
           try { localStorage.removeItem(cloudIdKey); } catch (_) {}
           syncText.textContent = "Saved note not found";
@@ -654,7 +656,7 @@
         try { cloudId = localStorage.getItem(cloudIdKey); } catch (_) {}
         let response;
         if (cloudId) {
-          response = await fetch(`http://localhost:5000/api/notes/${encodeURIComponent(cloudId)}`, {
+          response = await fetch(`${API_BASE_URL}/api/notes/${encodeURIComponent(cloudId)}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(noteData)
@@ -662,7 +664,7 @@
           if (response.status === 404) cloudId = null;
         }
         if (!cloudId) {
-          response = await fetch("http://localhost:5000/api/notes", {
+          response = await fetch(`${API_BASE_URL}/api/notes`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(noteData)
@@ -686,7 +688,7 @@
         statusDiv.textContent = "✅ Saved to MongoDB successfully!";
       } catch (error) {
         console.error("StudyNote cloud save failed:", error);
-        statusDiv.textContent = `❌ Save failed: ${error.message || "Unknown error"}. Make sure the backend is running on localhost:5000.`;
+        statusDiv.textContent = `❌ Save failed: ${error.message || "Unknown error"}. Please check your internet connection and try again.`;
       } finally {
         saveButton.disabled = false;
       }

@@ -1,6 +1,8 @@
 // extension/popup.js
 
 document.addEventListener("DOMContentLoaded", () => {
+  const API_BASE_URL = "https://studynote-backend.vercel.app";
+  const APP_BASE_URL = "https://studynote-frontend-one.vercel.app";
   const notesListContainer = document.getElementById("notes-list");
   const searchInput = document.getElementById("search-input");
   const refreshBtn = document.getElementById("refresh-notes");
@@ -10,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function fetchNotes() {
     notesListContainer.innerHTML = `<p class="loading-text">Loading notes...</p>`;
     try {
-      const response = await fetch("http://localhost:5000/api/notes");
+      const response = await fetch(`${API_BASE_URL}/api/notes`);
       if (!response.ok) throw new Error("Failed to fetch notes");
       
       allNotes = await response.json();
@@ -42,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Click card to open corresponding note on the React website
       card.addEventListener("click", () => {
-        const websiteUrl = `http://localhost:3000/notes/${note._id}`;
+        const websiteUrl = `${APP_BASE_URL}/notes/${note._id}`;
         chrome.tabs.create({ url: websiteUrl });
       });
 
