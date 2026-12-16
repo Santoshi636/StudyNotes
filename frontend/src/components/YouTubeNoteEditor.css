@@ -1,0 +1,303 @@
+/* Layout fixes for the current YouTubeNoteEditor JSX */
+.note-editor-page,
+.note-editor-page * {
+  box-sizing: border-box;
+}
+
+.note-editor-page {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.note-editor-page .editor-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 68px;
+}
+
+.note-editor-page .header-left,
+.note-editor-page .header-actions {
+  display: flex;
+  flex: 1 1 440px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.note-editor-page .header-actions {
+  justify-content: flex-end;
+}
+
+.note-editor-page .title-wrapper {
+  flex: 1 1 180px;
+  min-width: 140px;
+  max-width: 100%;
+}
+
+.note-editor-page .note-title-input,
+.note-editor-page .subject-select,
+.note-editor-page .custom-subject-input {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.note-editor-page .editor-ribbon {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+}
+
+.note-editor-page .ribbon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+}
+
+.note-editor-page .ribbon-section {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.note-editor-page .ribbon-buttons,
+.note-editor-page .ribbon-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.note-editor-page .ribbon-btn,
+.note-editor-page .ribbon-feature-btn,
+.note-editor-page .header-action-btn,
+.note-editor-page .header-icon-btn,
+.note-editor-page .back-btn,
+.note-editor-page .explicit-save-btn {
+  position: relative;
+  flex: 0 0 auto;
+  float: none;
+  white-space: nowrap;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.note-editor-page .ribbon-select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.note-editor-page .font-select { width: 125px; }
+.note-editor-page .size-select { width: 64px; }
+.note-editor-page .style-select { width: 135px; }
+.note-editor-page .spacing-select { width: 155px; }
+
+.note-editor-page .color-control {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.note-editor-page .color-control input[type="color"] {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 2px;
+}
+
+.note-editor-page .image-modal,
+.note-editor-page .table-modal,
+.note-editor-page .formula-modal,
+.note-editor-page .spacing-modal,
+.note-editor-page .modal-overlay {
+  z-index: 1000;
+}
+
+@media (max-width: 900px) {
+  .note-editor-page .header-left,
+  .note-editor-page .header-actions {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .note-editor-page .ribbon-section {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 560px) {
+  .note-editor-page .ribbon-section {
+    flex-basis: 100%;
+  }
+
+  .note-editor-page .title-wrapper {
+    flex-basis: 100%;
+  }
+}
+
+/* Compact two-ribbon layout: all text tools and lists share row one. */
+.note-editor-page .editor-header {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.note-editor-page .header-left {
+  flex: 1 1 250px;
+  max-width: 42%;
+}
+
+.note-editor-page .header-actions {
+  flex: 1 1 600px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.note-editor-page .header-right-note-controls {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-width: 0;
+  margin-left: 4px;
+}
+
+.note-editor-page .header-right-note-controls .subject-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.note-editor-page .header-right-note-controls .subject-select {
+  width: 165px;
+}
+
+.note-editor-page .header-right-note-controls .custom-subject-input {
+  width: 145px;
+}
+
+.note-editor-page .header-right-note-controls .explicit-save-btn {
+  white-space: nowrap;
+}
+
+.note-editor-page .ribbon-row-one {
+  align-items: stretch;
+  gap: 8px;
+}
+
+.note-editor-page .ribbon-row-one .ribbon-section {
+  flex: 0 1 auto;
+  padding: 8px 10px;
+}
+
+.note-editor-page .font-section {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: start;
+  align-items: center;
+  gap: 5px 7px;
+}
+
+.note-editor-page .font-section .ribbon-section-label {
+  grid-column: 1 / -1;
+}
+
+.note-editor-page .ribbon-row-two {
+  align-items: center;
+  gap: 8px;
+}
+
+.note-editor-page .tags-ribbon-section {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.note-editor-page .tags-ribbon-content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.note-editor-page .tags-ribbon-content .tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.note-editor-page .tags-ribbon-content .tag-input {
+  flex: 1 1 105px;
+  width: 130px;
+  min-width: 95px;
+  max-width: 100%;
+}
+
+.note-editor-page .spacing-section {
+  flex: 0 1 auto;
+}
+
+.note-editor-page .insert-section {
+  flex: 0 1 auto;
+}
+
+@media (max-width: 1100px) {
+  .note-editor-page .header-left {
+    max-width: 100%;
+  }
+
+  .note-editor-page .header-actions {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .note-editor-page .header-right-note-controls {
+    justify-content: flex-start;
+  }
+
+  .note-editor-page .ribbon-row-one .ribbon-section,
+  .note-editor-page .ribbon-row-two .ribbon-section {
+    flex: 1 1 180px;
+  }
+
+  .note-editor-page .tags-ribbon-section {
+    flex-basis: 100%;
+  }
+}

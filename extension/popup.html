@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyNote Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h2>StudyNote</h2>
+      <button id="refresh-notes" title="Refresh">🔄</button>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search saved notes...">
+    </div>
+
+    <div id="notes-list" class="notes-list">
+      <p class="loading-text">Loading notes...</p>
+    </div>
+
+    <footer class="popup-footer">
+      <a href="http://localhost:3000/notes" target="_blank" id="open-website-btn">Open React Website ↗</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

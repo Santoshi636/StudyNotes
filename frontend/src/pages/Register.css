@@ -1,0 +1,107 @@
+
+/* ==============================
+   STUDYNOTE REGISTER PAGE
+================================ */
+
+.register-page {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.register-layout {
+  min-height: 680px;
+}
+
+.register-form-side {
+  padding-top: 34px;
+  padding-bottom: 25px;
+}
+
+.register-card .auth-heading {
+  margin-bottom: 23px;
+}
+
+.register-card .auth-heading-icon {
+  margin-bottom: 14px;
+}
+
+.register-card .auth-heading h2 {
+  font-size: 27px;
+}
+
+.register-card .auth-form {
+  gap: 16px;
+}
+
+.register-card .auth-field {
+  gap: 7px;
+}
+
+.register-card .auth-field input {
+  height: 46px;
+}
+
+.register-card .auth-submit {
+  min-height: 47px;
+}
+
+.register-card .auth-divider {
+  margin-top: 23px;
+  margin-bottom: 19px;
+}
+
+.register-form-side .auth-legal {
+  margin-top: 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .register-layout {
+    min-height: auto;
+  }
+
+  .register-form-side {
+    padding-top: 35px;
+    padding-bottom: 28px;
+  }
+
+  .register-card .auth-heading h2 {
+    font-size: 26px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .register-page {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .register-form-side {
+    padding-top: 25px;
+    padding-bottom: 22px;
+  }
+
+  .register-card .auth-heading {
+    margin-bottom: 22px;
+  }
+
+  .register-card .auth-heading h2 {
+    font-size: 24px;
+  }
+
+  .register-card .auth-form {
+    gap: 15px;
+  }
+
+  .register-card .auth-field input {
+    height: 46px;
+  }
+
+  .register-card .auth-divider {
+    margin-top: 21px;
+    margin-bottom: 18px;
+  }
+}
